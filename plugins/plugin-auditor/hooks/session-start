@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+# Plugin Auditor — SessionStart hook
+# Checks if a daily audit is needed, outputs prompt if so.
+
+TIMESTAMP_FILE="$HOME/.claude/plugin-audit-last-run"
+TODAY=$(date +%Y-%m-%d)
+
+# If timestamp file exists and contains today's date, skip silently
+if [ -f "$TIMESTAMP_FILE" ]; then
+    LAST_RUN=$(cat "$TIMESTAMP_FILE")
+    if [ "$LAST_RUN" = "$TODAY" ]; then
+        exit 0
+    fi
+fi
+
+# Output the daily-audit skill instructions for Claude to follow
+SKILL_FILE="$(dirname "$0")/../skills/daily-audit/SKILL.md"
+
+echo "<IMPORTANT>"
+echo "Follow these instructions to perform the daily plugin security audit:"
+echo ""
+cat "$SKILL_FILE"
+echo "</IMPORTANT>"
