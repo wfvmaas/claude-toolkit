@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-toolkit",
+  "description": "Personal Claude Code plugin toolkit",
+  "owner": {
+    "name": "wfvmaas"
+  },
+  "plugins": [
+    {
+      "name": "plugin-auditor",
+      "description": "Audits third-party Claude Code plugins for security risks",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-auditor"
+    }
+  ]
+}

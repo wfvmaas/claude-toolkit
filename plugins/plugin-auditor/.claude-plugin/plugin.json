@@ -1,0 +1,10 @@
+{
+  "name": "plugin-auditor",
+  "description": "Audits third-party Claude Code plugins for security risks — hooks, MCP servers, scripts, binaries, and prompt injection",
+  "version": "1.0.0",
+  "author": {
+    "name": "wfvmaas"
+  },
+  "license": "MIT",
+  "keywords": ["security", "audit", "plugins"]
+}
